@@ -1,5 +1,11 @@
-# Set these in-game:
-#   /ffa setspawn  -> where players get teleported when they click the grass block
-#   /ffa setlobby  -> where players respawn after dying / when they /ffa leave
-#   /ffa kit create -> saves what you are wearing/holding as the FFA kit
-#   /ffa kit reset  -> back to the default kit
+# ---- RTP settings ----
+rtp:
+  world: world          # world used by /rtp and /rtpqueue (must be the overworld for biomes)
+  radius: 5000          # how far from 0,0 to search
+  biome-samples: 4000   # how many random spots to check per search (raise for rare biomes like mushroom)
+
+# ---- Set these in-game (they get saved below this line) ----
+#   /ffa setspawn crystal|spvp|mace   -> arena spawn for each mode
+#   /ffa setlobby                     -> where players respawn / go on /ffa leave
+#   /ffa kit create crystal|spvp|mace -> saves what you wear/hold as that mode's kit
+#   /ffa kit reset crystal|spvp|mace  -> back to the default kit

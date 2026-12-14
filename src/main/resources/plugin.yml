@@ -1,16 +1,22 @@
 name: FFA
-version: 1.0
+version: 2.0
 main: me.ffa.FFAPlugin
 api-version: "1.20"
-description: CPVP FFA arena with a GUI menu
+description: FFA arenas (crystal / spvp / mace), RTP and RTP queue with menus
 commands:
   ffa:
     description: Open the FFA menu
-    usage: /ffa [leave|setspawn|setlobby|kit create|kit reset]
+    usage: /ffa [leave|setspawn <mode>|setlobby|kit create|reset <mode>]
   back:
     description: Go back to where you died in the FFA arena
     usage: /back
+  rtp:
+    description: Random teleport to a biome
+    usage: /rtp
+  rtpqueue:
+    description: Queue for a 1v1 in a random spot of a biome
+    usage: /rtpqueue [leave]
 permissions:
   ffa.admin:
-    description: Set the arena spawn and lobby
+    description: Set arena spawns, lobby and kits
     default: op
