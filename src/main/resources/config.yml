@@ -1,0 +1,3 @@
+# Set these in-game:
+#   /ffa setspawn  -> where players get teleported when they click the grass block
+#   /ffa setlobby  -> where players respawn after dying / when they /ffa leave

@@ -1,0 +1,16 @@
+name: FFA
+version: 1.0
+main: me.ffa.FFAPlugin
+api-version: "1.20"
+description: CPVP FFA arena with a GUI menu
+commands:
+  ffa:
+    description: Open the FFA menu
+    usage: /ffa [leave|setspawn|setlobby]
+  back:
+    description: Go back to where you died in the FFA arena
+    usage: /back
+permissions:
+  ffa.admin:
+    description: Set the arena spawn and lobby
+    default: op
