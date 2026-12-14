@@ -26,6 +26,7 @@ import org.bukkit.potion.PotionEffect;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -108,8 +109,21 @@ public class FFAPlugin extends JavaPlugin implements Listener {
                 leaveFFA(p);
                 p.sendMessage(ChatColor.YELLOW + "You left FFA.");
                 break;
+            case "kit":
+                if (!p.hasPermission("ffa.admin")) { noPerm(p); return true; }
+                if (args.length >= 2 && args[1].equalsIgnoreCase("create")) {
+                    saveKit(p);
+                    p.sendMessage(ChatColor.GREEN + "FFA kit saved from what you're wearing/holding!");
+                } else if (args.length >= 2 && args[1].equalsIgnoreCase("reset")) {
+                    getConfig().set("kit", null);
+                    saveConfig();
+                    p.sendMessage(ChatColor.YELLOW + "FFA kit reset to the default CPVP kit.");
+                } else {
+                    p.sendMessage(ChatColor.RED + "Usage: /ffa kit create | /ffa kit reset");
+                }
+                break;
             default:
-                p.sendMessage(ChatColor.RED + "Usage: /ffa, /ffa leave, /ffa setspawn, /ffa setlobby");
+                p.sendMessage(ChatColor.RED + "Usage: /ffa, /ffa leave, /ffa setspawn, /ffa setlobby, /ffa kit create|reset");
         }
         return true;
     }
@@ -287,8 +301,53 @@ public class FFAPlugin extends JavaPlugin implements Listener {
         return it;
     }
 
-    /** Wipes the player and gives the full CPVP kit, full health and food. */
+    // ------------------------------------------------------------------ custom kit (/ffa kit create)
+
+    private void saveKit(Player p) {
+        getConfig().set("kit.storage", Arrays.asList(p.getInventory().getStorageContents()));
+        getConfig().set("kit.armor", Arrays.asList(p.getInventory().getArmorContents()));
+        getConfig().set("kit.extra", Arrays.asList(p.getInventory().getExtraContents()));
+        saveConfig();
+    }
+
+    private ItemStack[] loadItems(String path, int size) {
+        ItemStack[] arr = new ItemStack[size];
+        List<?> list = getConfig().getList(path);
+        if (list != null) {
+            for (int i = 0; i < Math.min(size, list.size()); i++) {
+                Object o = list.get(i);
+                if (o instanceof ItemStack) arr[i] = (ItemStack) o;
+            }
+        }
+        return arr;
+    }
+
+    private void resetState(Player p) {
+        for (PotionEffect eff : p.getActivePotionEffects()) p.removePotionEffect(eff.getType());
+        p.setHealth(20.0);
+        p.setFoodLevel(20);
+        p.setSaturation(20f);
+        p.setFireTicks(0);
+        p.setFallDistance(0f);
+        p.updateInventory();
+    }
+
+    /** Gives the custom kit if one was saved with /ffa kit create, otherwise the default CPVP kit. */
     private void giveKit(Player p) {
+        if (!getConfig().contains("kit.storage")) {
+            giveDefaultKit(p);
+            return;
+        }
+        p.getInventory().clear();
+        p.getInventory().setArmorContents(new ItemStack[4]);
+        p.getInventory().setStorageContents(loadItems("kit.storage", 36));
+        p.getInventory().setArmorContents(loadItems("kit.armor", 4));
+        p.getInventory().setExtraContents(loadItems("kit.extra", 1));
+        resetState(p);
+    }
+
+    /** Built-in default CPVP kit. */
+    private void giveDefaultKit(Player p) {
         p.getInventory().clear();
         p.getInventory().setArmorContents(new ItemStack[4]);
 

@@ -6,7 +6,7 @@ description: CPVP FFA arena with a GUI menu
 commands:
   ffa:
     description: Open the FFA menu
-    usage: /ffa [leave|setspawn|setlobby]
+    usage: /ffa [leave|setspawn|setlobby|kit create|kit reset]
   back:
     description: Go back to where you died in the FFA arena
     usage: /back
