@@ -292,32 +292,43 @@ public class FFAPlugin extends JavaPlugin implements Listener {
         p.getInventory().clear();
         p.getInventory().setArmorContents(new ItemStack[4]);
 
-        p.getInventory().setHelmet(ench(item(Material.NETHERITE_HELMET, 1),
-                "protection", 4, "unbreaking", 3, "mending", 1, "respiration", 3, "aqua_affinity", 1));
-        p.getInventory().setChestplate(ench(item(Material.NETHERITE_CHESTPLATE, 1),
+        // ---- armor (diamond) ----
+        p.getInventory().setHelmet(ench(item(Material.DIAMOND_HELMET, 1),
                 "protection", 4, "unbreaking", 3, "mending", 1));
-        p.getInventory().setLeggings(ench(item(Material.NETHERITE_LEGGINGS, 1),
+        p.getInventory().setChestplate(ench(item(Material.DIAMOND_CHESTPLATE, 1),
                 "protection", 4, "unbreaking", 3, "mending", 1));
-        p.getInventory().setBoots(ench(item(Material.NETHERITE_BOOTS, 1),
+        p.getInventory().setLeggings(ench(item(Material.DIAMOND_LEGGINGS, 1),
+                "protection", 4, "unbreaking", 3, "mending", 1));
+        p.getInventory().setBoots(ench(item(Material.DIAMOND_BOOTS, 1),
                 "protection", 4, "unbreaking", 3, "mending", 1, "feather_falling", 4));
 
-        p.getInventory().setItem(0, ench(item(Material.NETHERITE_SWORD, 1),
-                "sharpness", 5, "unbreaking", 3, "mending", 1, "fire_aspect", 2, "looting", 3));
-        p.getInventory().setItem(1, item(Material.END_CRYSTAL, 64));
-        p.getInventory().setItem(2, item(Material.OBSIDIAN, 64));
-        p.getInventory().setItem(3, item(Material.ENCHANTED_GOLDEN_APPLE, 64));
-        p.getInventory().setItem(4, item(Material.ENDER_PEARL, 16));
-        p.getInventory().setItem(5, item(Material.TOTEM_OF_UNDYING, 1));
-        p.getInventory().setItem(6, item(Material.TOTEM_OF_UNDYING, 1));
-        p.getInventory().setItem(7, item(Material.EXPERIENCE_BOTTLE, 64));
-        p.getInventory().setItem(8, item(Material.COBWEB, 16));
-        p.getInventory().setItem(9, item(Material.END_CRYSTAL, 64));
-        p.getInventory().setItem(10, item(Material.OBSIDIAN, 64));
-        p.getInventory().setItem(11, item(Material.TOTEM_OF_UNDYING, 1));
+        // ---- hotbar ----
+        p.getInventory().setItem(0, ench(item(Material.DIAMOND_SWORD, 1),
+                "sharpness", 5, "unbreaking", 3, "mending", 1, "fire_aspect", 2));
+        p.getInventory().setItem(1, item(Material.OBSIDIAN, 64));
+        p.getInventory().setItem(2, item(Material.END_CRYSTAL, 64));
+        p.getInventory().setItem(3, item(Material.OBSIDIAN, 64));
+        p.getInventory().setItem(4, item(Material.COBWEB, 64));
+        p.getInventory().setItem(5, item(Material.ENDER_PEARL, 16));
+        p.getInventory().setItem(6, item(Material.GOLDEN_APPLE, 64));
+        p.getInventory().setItem(7, ench(item(Material.DIAMOND_PICKAXE, 1),
+                "efficiency", 5, "unbreaking", 3, "mending", 1));
+        p.getInventory().setItem(8, item(Material.EXPERIENCE_BOTTLE, 64));
 
-        p.getInventory().setItemInOffHand(item(Material.TOTEM_OF_UNDYING, 1));
+        // ---- inventory (right side) ----
+        p.getInventory().setItem(15, item(Material.OBSIDIAN, 64));
+        p.getInventory().setItem(16, item(Material.OBSIDIAN, 64));
+        p.getInventory().setItem(17, item(Material.ENDER_PEARL, 16));
 
-        // reset state
+        p.getInventory().setItem(24, item(Material.COBWEB, 64));
+        p.getInventory().setItem(25, item(Material.END_CRYSTAL, 64));
+        p.getInventory().setItem(26, item(Material.ENDER_PEARL, 16));
+
+        p.getInventory().setItem(33, item(Material.EXPERIENCE_BOTTLE, 64));
+        p.getInventory().setItem(34, item(Material.EXPERIENCE_BOTTLE, 64));
+        p.getInventory().setItem(35, item(Material.ENDER_PEARL, 9));
+
+        // ---- reset state ----
         for (PotionEffect eff : p.getActivePotionEffects()) p.removePotionEffect(eff.getType());
         p.setHealth(20.0);
         p.setFoodLevel(20);
