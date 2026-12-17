@@ -4,14 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>me.ffa</groupId>
-  <artifactId>FFA</artifactId>
+  <groupId>me.patch</groupId>
+  <artifactId>skrtp-dialog-patch</artifactId>
   <version>1.0</version>
   <packaging>jar</packaging>
 
   <properties>
-    <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>17</maven.compiler.target>
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -26,8 +25,16 @@
     <dependency>
       <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
-      <version>1.20.4-R0.1-SNAPSHOT</version>
+      <version>1.21.8-R0.1-SNAPSHOT</version>
       <scope>provided</scope>
+    </dependency>
+    <!-- the original plugin, only used to compile against -->
+    <dependency>
+      <groupId>net.skstudios</groupId>
+      <artifactId>skrtp</artifactId>
+      <version>1.0.13</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/libs/SKRtp.jar</systemPath>
     </dependency>
   </dependencies>
 </project>
